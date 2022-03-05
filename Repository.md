@@ -1,1 +1,1 @@
-Jpa 기본 `findById` 반환 타입은 `Optional<T>` 이다
+JPA 기본 메서드 `findById`의 반환 타입은 `Optional<T>` 이다
