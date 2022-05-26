@@ -57,18 +57,21 @@ Script Path의 사용할 script의 경로와 파일명을 작성 해주면 됩�
 
 <br>
 
-`지금 빌드`를 눌러서 확인 해보면 됩니다
+`지금 빌드`를 눌러서 잘되는지 확인 할 수 있습니다
 
 ![K-20220526-646355](https://user-images.githubusercontent.com/34932546/170455173-81a4e1c8-6fc3-4168-abae-21b9097aaa87.jpg)
 
 ## Docker Pipeline
 
-배포 파이프라인([Jenkinsfile-CD](https://github.com/mojh7/coupon/blob/develop/Jenkinsfile-CD))은
-gradle build & test > docker image 빌드 > 만든 image docker hub에 push > 배포할 서버의 ssh 접근 후 deploy.sh 쉘 스크립트 실행
+배포 파이프라인([Jenkinsfile-CD](https://github.com/mojh7/coupon/blob/develop/Jenkinsfile-CD))은 아래 순서로 진행됩니다
 
-순서로 진행되는데 Docker Pipeline 플러그인을 설치해서 script내에서 도커 관련 작업을 진행해봅시다
+> Gradle build & test > docker image 빌드 > 만든 image docker hub에 push > 배포할 서버의 ssh 접근 후 deploy.sh 쉘 스크립트 실행
 
-플러그인 설치는 Jenkins 관리 > 플러그인 관리 > 설치 가능 > Docker Pipeline 검색 > 설치 후 Jenkins 재시작하면 됩니다
+<br>
+
+**Docker Pipeline 플러그인**을 설치해서 script내에서 도커 관련 작업을 진행할 수 있도록 해봅시다 플러그인 설치는
+
+> Jenkins 관리 > 플러그인 관리 > 설치 가능 > Docker Pipeline 검색 > 설치 후 Jenkins 재시작
 
 <br>
 
@@ -78,13 +81,21 @@ docker hub에 접속할 수 있도록 docker hub 계정 id와 password로 이루
 
 <br>
 
-이전에 github token을 등록 했던 것과 비슷하게
+## Docker hub 접속을 위한 Credential 등록
 
-Jenkins 관리 > Manage Credentials > Global > Add Credentials 로 들어갑니다
+이전에 github token을 등록 했던 것과 비슷하게 아래 순서로 들어갑니다
 
-username에 docker hub 계정 id, password에 docker hub 계정 password 적어주면 되고
+> Jenkins 관리 > Manage Credentials > Global > Add Credentials
 
-id는 docker-hub라고 적어주면 되는데 배포 스크립트에서 환경 변수로 `REGISTRY_CREDENTIAL = 'docker-hub'`라고 사용합니다
+<br>
+
+username에 docker hub 계정 id
+
+password에 docker hub 계정 password
+
+id는 docker-hub
+
+적어주면 되는데 배포 스크립트에서 환경 변수로 `REGISTRY_CREDENTIAL = 'docker-hub'`라고 사용합니다
 
 credential 구분할 id로 `docker-hub`라고 스크립트를 작성했기에 credentails 설정 시 id에 맞게 적어주면 됩니다
 
