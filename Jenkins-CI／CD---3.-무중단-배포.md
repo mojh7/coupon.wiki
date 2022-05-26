@@ -1,5 +1,9 @@
 작성중
 
+## Jenkins CD ?
+
+## Deploy 쉘스크립트
+
 deploy.sh
 ```
 #!/bin/bash
@@ -118,6 +122,14 @@ else
         deploy blue green
 fi
 ```
+
+
+## Health Check
+
+## Dockerfile
+
+## Nginx Reload
+
 
 switch-api-server.sh
 ```
