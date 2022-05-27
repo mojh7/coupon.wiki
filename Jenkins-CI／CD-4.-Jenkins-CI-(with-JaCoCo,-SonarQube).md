@@ -1,7 +1,7 @@
 
 ## Jenkins CI ?
 
-## CI Job 생성
+## GitHub Pull Request Builder 플러그인과 CI Job 생성
 
 GitHub Pull Request Builder 플러그인 설치
 
@@ -23,17 +23,25 @@ admin list에 적은 계정이 PR을 요청하면 자동으로 빌드가 실행�
 
 ![K-20220527-474880](https://user-images.githubusercontent.com/34932546/170692315-30b150f6-5852-47cb-bca5-f92de11680bc.jpg)
 
+<br>
+
+Credentials 아래에 + Add 버튼과 고급... 버튼이 있는데 고급... 버튼을 누르면 Name과 Refsepc이 있습니다
+
+여기서 Refspec에 `+refs/pull/*:refs/remotes/origin/pr/*` 를 적어주시면 됩니다
+
 ![K-20220527-475537](https://user-images.githubusercontent.com/34932546/170692323-6c767666-91c6-42a0-8ec1-accc7287deca.jpg)
 
 <br>
 
+Branch Specifier에 `${sha1}` 입력하시고
 
+Script path에 CI 작업에 쓰일 script의 경로와 파일명을 적어주시면 됩니다
 
 ![K-20220527-476481](https://user-images.githubusercontent.com/34932546/170692327-163e5a02-f876-4b27-8541-117336cba1e9.jpg)
 
 <br>
 
-생성하고 보면 webhook이 설정된 것을 볼 수 있습니다
+생성하고 보면 자동으로 webhook이 설정된 것을 볼 수 있습니다
 
 ![K-20220527-726026](https://user-images.githubusercontent.com/34932546/170692337-fdaea473-850e-4b54-8c0e-2b91954f2052.jpg)
 
