@@ -25,6 +25,18 @@ admin list에 적은 계정이 PR을 요청하면 자동으로 빌드가 실행�
 
 ![K-20220527-475537](https://user-images.githubusercontent.com/34932546/170692323-6c767666-91c6-42a0-8ec1-accc7287deca.jpg)
 
+<br>
+
+
+
+![K-20220527-476481](https://user-images.githubusercontent.com/34932546/170692327-163e5a02-f876-4b27-8541-117336cba1e9.jpg)
+
+<br>
+
+생성하고 보면 webhook이 설정된 것을 볼 수 있습니다
+
+![K-20220527-726026](https://user-images.githubusercontent.com/34932546/170692337-fdaea473-850e-4b54-8c0e-2b91954f2052.jpg)
+
 ## JaCoCo
 
 ## SonarQube 연동
