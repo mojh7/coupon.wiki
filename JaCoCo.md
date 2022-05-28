@@ -10,6 +10,14 @@ jacoco {
 }
 ```
 
+JaCoCo에서 Task `jacocoTestReport`, `jacocoTestCoverageVerification` 가 있습니다
+
+`jacocoTestReport`는 바이너리 커버리지 결과를 html, xml, csv 같이 읽기 좋은 형태로 리포트를 생성합니다
+SonarQube 와 연동를 위해 xml 리포트 생성을 허용해줍시다
+
+`jacocoTestCoverageVerification` Task는 설정해놓은 원하는 테스트 커버리지 기준을 만족하는지 확인할 수 있습니다.
+
+
 JaCoCo 설정
 ```
 tasks.jacocoTestReport {
@@ -43,3 +51,7 @@ tasks.jacocoTestCoverageVerification {
     }
 }
 ```
+
+참고
+
+- https://blog.leocat.kr/notes/2020/02/02/jacoco-config-jacoco-for-kotlin-and-java-project
