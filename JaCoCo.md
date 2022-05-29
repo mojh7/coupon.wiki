@@ -22,10 +22,12 @@ JaCoCo 설정
 ```
 tasks.jacocoTestReport {
     reports {
+        // 아래처럼 생성하길 원하는 리포트 형태를 true/false로 정할 수 있습니다.
         html.isEnabled = true
         xml.isEnabled = true
         csv.isEnabled = false
 
+        // 리포트를 생성할 경로를 지정할 수 있습니다
         html.destination = file("$buildDir/jacoco/jacocoHtml")
         xml.destination = file("$buildDir/jacoco/jacocoTest.xml")
     }
@@ -39,13 +41,13 @@ tasks.jacocoTestCoverageVerification {
             limit {
                 counter = "BRANCH"
                 value = "COVEREDRATIO"
-                minimum = 0.00.toBigDecimal()
+                minimum = 0.75.toBigDecimal()
             }
 
             limit {
                 counter = "LINE"
                 value = "COVEREDRATIO"
-                minimum = 0.00.toBigDecimal()
+                minimum = 0.75.toBigDecimal()
             }
         }
     }
@@ -55,3 +57,4 @@ tasks.jacocoTestCoverageVerification {
 참고
 
 - https://blog.leocat.kr/notes/2020/02/02/jacoco-config-jacoco-for-kotlin-and-java-project
+- https://docs.gradle.org/current/userguide/jacoco_plugin.html
