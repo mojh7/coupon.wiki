@@ -8,13 +8,25 @@
 ## Dockerfile
 Api서버의 Docker Image를 생성하기 위해 Dockerfile을 작성해야 합니다
 
+[Dockerfile 바로가기](https://github.com/mojh7/coupon/blob/develop/Dockerfile)
+
 ```
+# 새로운 build stage 초기화 및 이후 명령어를 위한 베이스 이미지 지정
 FROM openjdk:8-jre-alpine
+
+# 
 VOLUME /tmp
+
 ARG JAR_FILE=build/libs/coupon-0.0.1-SNAPSHOT.jar
+
 COPY ${JAR_FILE} app.jar
+
+# Dockerfile의 빌드로 생성된 이미지에서 열어줄 포트 설정
 EXPOSE 8080
+
+# Entry
 ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app.jar"]
+
 HEALTHCHECK --interval=9s --timeout=3s --retries=3 CMD wget --spider http://localhost:8080/actuator/health || exit 1
 ```
 
