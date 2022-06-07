@@ -47,6 +47,8 @@ Script path에 CI 작업에 쓰일 script의 경로와 파일명을 적어주시
 
 ## JaCoCo
 
+[JaCoCo 설정](https://github.com/mojh7/coupon/wiki/JaCoCo)
+
 ## SonarQube 연동
 
 ## Branch protection rules
