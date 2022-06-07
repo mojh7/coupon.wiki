@@ -132,7 +132,7 @@ stage('push docker image') {
 
 Jenkins에서 `Publish Over SSH` 플러그인을 통해 API 서버를 배포할 원격 VM에 SSH로 접속해봅시다
 
-Jenkins 관리 > 플러그인 관리 > 설치 가능 > Pulish Over SSH 검색 > 설치 후 Jenkins 재시작
+> Jenkins 관리 > 플러그인 관리 > 설치 가능 > Pulish Over SSH 검색 > 설치 후 Jenkins 재시작
 
 설치 후 Jenkisn 관리 > 시스템 설정 > Publish over SSH 에서
 
