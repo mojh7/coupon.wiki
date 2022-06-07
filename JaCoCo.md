@@ -1,4 +1,4 @@
-JaCoCo 플러그인 추가
+## JaCoCo 플러그인 추가
 
 ```
 plugins {
@@ -10,29 +10,38 @@ jacoco {
 }
 ```
 
-JaCoCo에서 Task `jacocoTestReport`, `jacocoTestCoverageVerification` 가 있습니다
+## JaCoCo Task
+
+JaCoCo는 `jacocoTestReport`와 `jacocoTestCoverageVerification` Task가 있습니다
 
 `jacocoTestReport`는 바이너리 커버리지 결과를 html, xml, csv 같이 읽기 좋은 형태로 리포트를 생성합니다
-SonarQube 와 연동를 위해 xml 리포트 생성을 허용해줍시다
 
-`jacocoTestCoverageVerification` Task는 설정해놓은 원하는 테스트 커버리지 기준을 만족하는지 확인할 수 있습니다.
+`jacocoTestCoverageVerification` Task는 원하는 테스트 커버리지 기준을 설정하여 만족하는지 확인할 수 있습니다
 
+## JacocoTestReport
+
+필요에 따라서 보고싶은 리포트의 형태에 따라 true/false 로 설정 해주고 경로를 따로 설정 해줄 수 있습니다
+해당 프로젝트에서는 SonarQube 와 연동를 위해 xml 확장자 리포트 생성을 허용 해줬습니다
 
 JaCoCo 설정
 ```
 tasks.jacocoTestReport {
     reports {
-        // 아래처럼 생성하길 원하는 리포트 형태를 true/false로 정할 수 있습니다.
+        // 생성하길 원하는 리포트 형태를 true/false로 지정
         html.isEnabled = true
         xml.isEnabled = true
         csv.isEnabled = false
 
-        // 리포트를 생성할 경로를 지정할 수 있습니다
+        // 리포트를 생성할 경로 지정
         html.destination = file("$buildDir/jacoco/jacocoHtml")
         xml.destination = file("$buildDir/jacoco/jacocoTest.xml")
     }
 }
+```
 
+## JacocoTestCoverageVerification 
+
+```
 tasks.jacocoTestCoverageVerification {
     violationRules {
         rule {
