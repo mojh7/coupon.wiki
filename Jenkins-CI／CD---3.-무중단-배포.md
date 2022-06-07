@@ -2,6 +2,22 @@
 
 ## Jenkins CD ?
 
+
+## Health Check
+
+## Dockerfile
+Api서버의 Docker Image를 생성하기 위해 Dockerfile을 작성해야 합니다
+
+```
+FROM openjdk:8-jre-alpine
+VOLUME /tmp
+ARG JAR_FILE=build/libs/coupon-0.0.1-SNAPSHOT.jar
+COPY ${JAR_FILE} app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app.jar"]
+HEALTHCHECK --interval=9s --timeout=3s --retries=3 CMD wget --spider http://localhost:8080/actuator/health || exit 1
+```
+
 ## Deploy 쉘스크립트
 
 deploy.sh
@@ -122,11 +138,6 @@ else
         deploy blue green
 fi
 ```
-
-
-## Health Check
-
-## Dockerfile
 
 ## Nginx Reload
 
