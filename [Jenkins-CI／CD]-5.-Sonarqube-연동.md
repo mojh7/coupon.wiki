@@ -28,7 +28,7 @@ QualifyGate가 응답을 받아 처리합니다
 
 > 프로젝트를 선택해서 들어와 우측 상단에 Project Settings > Webhooks로 들어가줍니다
 
-아래 그림 처럼 url에 `http://jenkins-url:port/sonarqube-webhook`를 적어줍니다
+아래 그림 처럼 url에 `http://jenkins-url:port/sonarqube-webhook/`를 적어줍니다
 
 
 ## SonarQube Scanner 플러그인 설정
@@ -47,4 +47,4 @@ Add SonarQube Scanner를 눌러서 아래 그림처럼 설정해주고 저장합
 
 > Jenkins 관리 > 플러그인 설치 > 설치 가능 > Sonar Quality Gates 설치
 
-sonarqube가 분석을 진행하는 동안 결과를 기다리고 이후 결과를 확인하여 빌드 실패 혹은 통과처리를 합니다
+sonarqube가 분석을 진행하는 동안 결과를 기다리고 이후 응답받은 결과를 확인하여 빌드 실패 혹은 통과 처리를 합니다
