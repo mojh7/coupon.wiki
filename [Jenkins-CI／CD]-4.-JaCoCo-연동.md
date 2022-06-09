@@ -20,8 +20,9 @@ JaCoCo는 `jacocoTestReport`와 `jacocoTestCoverageVerification` Task가 있습�
 
 ## JacocoTestReport
 
-필요에 따라서 보고싶은 리포트의 형태에 따라 true/false 로 설정 해주고 경로를 따로 설정 해줄 수 있습니다
-해당 프로젝트에서는 SonarQube 와 연동를 위해 xml 확장자 리포트 생성을 허용 해줬습니다
+필요에 따라 보고싶은 리포트 파일 확장자마다 true/false로 설정하고 경로를 따로 설정 해줄 수 있습니다
+
+해당 프로젝트에서는 SonarQube와 연동를 위해 xml 확장자 리포트 생성을 허용했습니다
 
 JaCoCo 설정
 ```
@@ -32,7 +33,7 @@ tasks.jacocoTestReport {
         xml.isEnabled = true
         csv.isEnabled = false
 
-        // 리포트를 생성할 경로 지정
+        // 리포트 생성 경로 지정
         html.destination = file("$buildDir/jacoco/jacocoHtml")
         xml.destination = file("$buildDir/jacoco/jacocoTest.xml")
     }
