@@ -1,5 +1,7 @@
 ## JaCoCo 플러그인 추가
 
+build.gradle.kts 기준
+
 ```
 plugins {
     jacoco
