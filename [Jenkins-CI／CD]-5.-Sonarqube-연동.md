@@ -18,16 +18,23 @@ Project key는 sonarqube 분석 명령어를 실행할 때 사용됩니다
 
 ## Webhook 등록
 
-jenkins와의 연동을 위해 webhook을 등록 해야합니다
+jenkins와의 연동을 위해 webhook을 등록해야 합니다
 
-프로젝트를 선택해서 들어오면 우측에 Project Settings > Webhooks로 들어가줍니다
+> 프로젝트를 선택해서 들어와 우측 상단에 Project Settings > Webhooks로 들어가줍니다
 
 url에 jenkins url와 뒤에 /sonarqube-webhook 를 적어줍니다
 
 
 ## SonarQube Scanner 플러그인 설치 및 설정
 
+먼저 플러그인을 설치해줍니다
 
+> Jenkins 관리 > 플러그인 설치 > 설치 가능 > SonarQube Scanner 설치
 
+Scanner 버전 설정을 위해 아래대로 들어가면
+
+> Jenkins 관리 > Global Tool configuration > SonarQube Scanner
+
+Add SonarQube Scanner를 눌러서 아래 그림처럼 설정해주고 저장합니다
 
 ## Branch protection rules
