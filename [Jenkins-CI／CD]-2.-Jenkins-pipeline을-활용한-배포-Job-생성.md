@@ -1,6 +1,6 @@
 ## item 생성
 
-develop branch에 commit이 push되면 배포가 진행되도록 해봅시다
+develop branch에 commit이 push되면 배포 작업이 진행되도록 해봅시다
 
 jenkins에 들어가서 좌측에 `새로운 Item` 버튼을 클릭해서
 
