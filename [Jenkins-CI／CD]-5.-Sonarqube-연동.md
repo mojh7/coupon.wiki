@@ -159,5 +159,14 @@ stage('quality gate') {
         echo 'quality gate success'
     }
 }
+
 # ... 생략 ...
 ```
+
+위에처럼 SonarQube analysis를 진행하고 이후 최대 timeout에 명시된 기간까지 qualityGate가 응답을 기다립니다
+
+정적 분석에 성공하면 아래처럼 qualityGate의 상태는 `OK`로 반환됩니다
+
+![K-20220610-599089](https://user-images.githubusercontent.com/34932546/173015294-c751dcee-2403-40f4-b0f8-e790e7e03037.jpg)
+
+
