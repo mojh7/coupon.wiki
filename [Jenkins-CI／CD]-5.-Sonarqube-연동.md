@@ -125,3 +125,39 @@ script에 바로 입력해서 사용해도 실행은 되지만 script가 public�
 > Jenkins 관리 > 플러그인 설치 > 설치 가능 > Sonar Quality Gates 설치
 
 sonarqube가 분석을 진행하는 동안 결과를 기다리고 이후 응답받은 결과를 확인하여 빌드 실패 혹은 통과 처리를 합니다
+
+```
+#Jenkinsfile-CI
+
+# ... 생략 ...
+
+stage('sonarqube analysis') {
+    steps {
+        withSonarQubeEnv('SonarQubeServer') {
+            sh "./gradlew sonarqube \
+            -Dsonar.projectKey=${env.SONAR_PROJECT_KEY} \
+            -Dsonar.host.url=${env.SONAR_HOST_URL} \
+            -Dsonar.login=${env.SONAR_AUTH_TOKEN}"
+            echo 'SonarQube analysis'
+        }
+        echo 'sonarqube analysis success'
+    }
+}
+
+stage('quality gate') {
+    steps {
+        script {
+            timeout(time: 5, unit: 'MINUTES') {
+                qualityGate = waitForQualityGate()
+
+                if (qualityGate.status != "OK") {
+                    echo 'Quality Gate failure'
+                    currentBuild.result = "FAILURE"
+                }
+            }
+        }
+        echo 'quality gate success'
+    }
+}
+# ... 생략 ...
+```
