@@ -116,12 +116,9 @@ stage('sonarqube analysis') {
 # ... 생략 ...
 ```
 
-물론  projectkey, host.url, login 정보를 script에 바로 입력해서
-```
-sh "./gradlew sonarqube \
--Dsonar.projectKey=${env.SONAR_PROJECT_KEY} \
--Dsonar.host.url=${env.SONAR_HOST_URL} \
-           -Dsonar.login=${env.SONAR_AUTH_TOKEN}"
+물론  projectkey, host.url, login 정보를 `sh "./gradlew sonarqube -Dsonar.projectKey=coupon"`와 같이
+
+script에 바로 입력해서 사용해도 실행은 되지만 script가 public한 위치에서 관리되다보니 Jenkins내의 환경변수로 빼서 사용하는게 낫다고 봅니다
 
 ## Sonar Quality Gates 플러그인 설정
 
