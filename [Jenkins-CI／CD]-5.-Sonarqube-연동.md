@@ -38,19 +38,20 @@ Project key는 sonarqube 분석 명령어를 실행할 때 사용됩니다
 
 ## Webhook 등록
 
-Webhook 설정을 통해 Jenkins에서 sonarqube로 정적 분석을 요청하고 만들어진 결과를 Webhook을 통해 Jenkins으로 알려줘
+Jenkins에서 SonarQube로 요청한 정적 분석의 결과를 Webhook을 통해 Jenkins으로 알려줘
 
-QualifyGate가 응답을 받아 처리합니다
+QualifyGate가 응답을 받아 처리할 수 있도록 설정 해줍니다
 
-> 프로젝트를 선택해서 들어와 우측 상단에 Project Settings > Webhooks로 들어가줍니다
+> 프로젝트를 선택해서 들어와 우측 상단에 Project Settings > Webhooks로 들어갑니다
 
-아래 그림 처럼 url에 `http://jenkins-url:port/sonarqube-webhook/`를 적어줍니다
+아래 그림 처럼 url에 `http://jenkins-url:port/sonarqube-webhook/`를 입력합니다
 
+![K-20220609-685316](https://user-images.githubusercontent.com/34932546/172997000-321a963b-3178-4167-bd02-65c191e61d47.jpg)
 
 
 ## SonarQube Scanner 플러그인 설정
 
-먼저 플러그인을 설치해줍니다
+먼저 플러그인을 설치합니다
 
 > Jenkins 관리 > 플러그인 설치 > 설치 가능 > SonarQube Scanner 설치
 
@@ -59,6 +60,68 @@ Scanner 버전 설정을 위해 아래대로 들어가면
 > Jenkins 관리 > Global Tool configuration > SonarQube Scanner
 
 Add SonarQube Scanner를 눌러서 아래 그림처럼 설정해주고 저장합니다
+
+![K-20220609-648057](https://user-images.githubusercontent.com/34932546/172997097-d2798470-84b8-4d54-adce-4871aa88092f.jpg)
+
+## SonarQube Server 설정
+
+Jenkins에서 SonarQube 분석을 요청하기 위해 필요한 값들을 설정 해봅시다
+
+먼저 위에 SonarQube에서 만든 token값으로 Credential을 만듭니다
+
+> Jenkins 관리 > Manage Credentials > Global > Add Credentials
+
+Kind를 Secret text로 설정하고 Secret에 아까 SonarQube에서 복사해둔 token 값을 입력하고 저장합니다
+
+![K-20220609-679774](https://user-images.githubusercontent.com/34932546/172997101-0bfda2d6-4827-4138-9b70-d16b92c24e20.jpg)
+
+그리고 아래 순서대로 이동합니다
+
+> Jenkins 관리 > 시스템 설정 > SonarQube servers > Add SonarQube 클릭
+
+Environment variables 체크 해주시고 아래 그림 처럼 입력하는데
+
+name은 pipeline script에서 사용할 때 구분할 이름으로 쓰이고
+
+Server Url은 SonarQube url과 port 입력
+
+Server authentication token은 방금 위에서 만든 credential로 적용해줍니다
+
+그리고 같은 페이지내에 Global properties에서 Environment variables를 체크하고
+
+아래 그림 처럼 입력하고 저장합니다
+
+![K-20220609-680103](https://user-images.githubusercontent.com/34932546/172997105-cd105aa4-76b7-48fc-be4f-0fec2cb19cc1.jpg)
+
+이렇게 설정하면 pipeline script에서 환경변수를 사용하여 SonarQube 명령어를 사용할 수 있습니다
+
+```
+#Jenkinsfile-CI
+
+# ... 생략 ...
+
+stage('sonarqube analysis') {
+    steps {
+        withSonarQubeEnv('SonarQubeServer') {
+            sh "./gradlew sonarqube \
+            -Dsonar.projectKey=${env.SONAR_PROJECT_KEY} \
+            -Dsonar.host.url=${env.SONAR_HOST_URL} \
+            -Dsonar.login=${env.SONAR_AUTH_TOKEN}"
+            echo 'SonarQube analysis'
+        }
+        echo 'sonarqube analysis success'
+    }
+}
+
+# ... 생략 ...
+```
+
+물론  projectkey, host.url, login 정보를 script에 바로 입력해서
+```
+sh "./gradlew sonarqube \
+-Dsonar.projectKey=${env.SONAR_PROJECT_KEY} \
+-Dsonar.host.url=${env.SONAR_HOST_URL} \
+           -Dsonar.login=${env.SONAR_AUTH_TOKEN}"
 
 ## Sonar Quality Gates 플러그인 설정
 
