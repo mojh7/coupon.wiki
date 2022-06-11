@@ -87,13 +87,18 @@ Server Url은 SonarQube url과 port 입력
 
 Server authentication token은 방금 위에서 만든 credential로 적용해줍니다
 
+
+![K-20220609-680103](https://user-images.githubusercontent.com/34932546/172997105-cd105aa4-76b7-48fc-be4f-0fec2cb19cc1.jpg)
+
+
 그리고 같은 페이지내에 Global properties에서 Environment variables를 체크하고
 
 아래 그림 처럼 입력하고 저장합니다
 
-![K-20220609-680103](https://user-images.githubusercontent.com/34932546/172997105-cd105aa4-76b7-48fc-be4f-0fec2cb19cc1.jpg)
+![K-20220609-685938](https://user-images.githubusercontent.com/34932546/173184599-37a1ce54-67ac-4ce8-9f81-32064da62628.jpg)
 
-이렇게 설정하면 pipeline script에서 환경변수를 사용하여 SonarQube 명령어를 사용할 수 있습니다
+
+이렇게 설정하면 pipeline script에서 환경변수를 활용하여 SonarQube 명령어를 사용할 수 있습니다
 
 ```
 #Jenkinsfile-CI
