@@ -126,6 +126,23 @@ stage('push docker image') {
 
 ![K-20220526-657016](https://user-images.githubusercontent.com/34932546/170457910-2ab459c7-950f-4ea6-a2e2-dcaf38180460.jpg)
 
+추가로 pipeline에서 docker image name을 직접 적어써도 되지만 아래처럼 `"$IMAGE_NAME"` 환경 변수에 적어놓고 쓰고 있어서
+환경변수에 `IMAGE_NAME`에 대한 값을 설정해줍니다
+
+```
+stage('build docker image') {
+    steps {
+        script {
+            dockerImage = docker.build("$IMAGE_NAME")
+        }
+        echo 'build docker image success'
+    }
+}
+```
+
+![K-20220624-718456](https://user-images.githubusercontent.com/34932546/175521394-760b7eb2-5213-43b2-9f00-37e4233cf73c.jpg)
+
+
 ## 원격 서버 SSH 접속
 
 Jenkins에서 `Publish Over SSH` 플러그인을 통해 API 서버를 배포할 원격 VM에 SSH로 접속해봅시다
