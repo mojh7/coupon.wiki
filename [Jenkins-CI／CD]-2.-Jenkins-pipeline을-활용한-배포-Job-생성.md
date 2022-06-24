@@ -75,8 +75,6 @@ Script Path의 사용할 script의 경로와 파일명을 작성 해주면 됩�
 
 <br>
 
-docker hub를 이용해서 Jenkins에서 빌드하여 만든 API 서버 이미지를 push하고 API 서버를 동작시킬 VM에서 이미지를 pull 할 수 있도록 설정하려 합니다
-
 docker hub에 접속할 수 있도록 docker hub 계정 id와 password로 이루어진 credential을 등록 해봅시다
 
 <br>
