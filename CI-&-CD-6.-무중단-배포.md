@@ -1,6 +1,6 @@
 작성중
 
-## Jenkins CD ?
+## Jenkins CD
 
 
 ## Health Check
@@ -42,7 +42,7 @@ deploy.sh
 
 DOCKER_APP_NAME=api
 DOCKER_COMPOSE_FILE=~/server/docker-compose.yml
-NGINX_RELOAD_SCRIPT=~/docker-nginx/switch-api-server.sh
+NGINX_RELOAD_SCRIPT=~/nginx/switch-api-server.sh
 
 HEALTHY="(healthy)"
 UNHEALTHY="(unhealthy)"
