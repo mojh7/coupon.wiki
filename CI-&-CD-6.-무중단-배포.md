@@ -162,7 +162,7 @@ switch-api-server.sh
 #!/bin/bash
 #switch-api-server.sh
 
-SITES_ENABLED_PATH=~/docker-nginx/sites-enabled
+SITES_ENABLED_PATH=~/nginx/sites-enabled
 
 INPUT=${1:?"takes no arguments (1 given : [green | blue]"}
 
