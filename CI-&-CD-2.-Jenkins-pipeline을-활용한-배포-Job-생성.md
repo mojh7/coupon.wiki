@@ -142,8 +142,13 @@ stage('build docker image') {
 
 ![K-20220624-718456](https://user-images.githubusercontent.com/34932546/175521394-760b7eb2-5213-43b2-9f00-37e4233cf73c.jpg)
 
+## 원격 서버 SSH
 
-## 원격 서버 SSH 접속
+SSH Pipeline Steps 플러그인 설치
+
+> Jenkins 관리 > 플러그인 관리 > 설치 가능 > SSH Pipeline Steps 검색 > 설치 후 Jenkins 재시작
+
+## 원격 서버 SSH 접속(삭제 예정)
 
 Jenkins에서 `Publish Over SSH` 플러그인을 통해 API 서버를 배포할 원격 VM에 SSH로 접속해봅시다
 
